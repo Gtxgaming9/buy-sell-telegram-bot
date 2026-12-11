@@ -49,7 +49,7 @@ ADMIN_ID = int(os.getenv("ADMIN_ID", "0") or 0)
 SUPPORT_USERNAME = os.getenv("SUPPORT_USERNAME", "")
 UPI_ID = os.getenv("UPI_ID", "")
 SHOP_NAME = os.getenv("SHOP_NAME", "BUY SELL")
-DB_PATH = os.path.join(os.path.dirname(__file__), "shop.db")
+DB_PATH = os.getenv("DB_PATH", os.path.join(os.path.dirname(__file__), "shop.db"))
 PRODUCTS_FILE = os.path.join(os.path.dirname(__file__), "products.json")
 
 logging.basicConfig(
@@ -61,6 +61,7 @@ logger = logging.getLogger(__name__)
 # ---------------- Database ----------------
 
 def db():
+    os.makedirs(os.path.dirname(DB_PATH) or ".", exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     return conn
